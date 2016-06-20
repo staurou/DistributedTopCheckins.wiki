@@ -35,4 +35,6 @@ The data exchange format is textual JSON.
 The master, for each mapper, notes an another variable called failCounter. When the connection to a mapper fail or throw exception for some reason, mapper's fails are incremented by one. When the fails reach the DEFAULT_MAPPER_FAIL_THRESHOLD, the mapper is removed from the master and also a request is send to the reducer to no longer consider the specific mapper port.
 The connection between a mapper and the Master can be restored by following procedure:
 1)From the dist directory run again the mapper
-2)From the dist directory run the master command promt using -addmapper argument.This argument finds the master that already runs and makes a request to the current master's control port for adding the new mapper.
+2)From the dist directory run the master using -addmapper argument.This argument finds the master that already runs and makes a request to the current master's control port to add the new mapper.
+
+__ExpiredRequests__
