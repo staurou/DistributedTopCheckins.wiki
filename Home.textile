@@ -38,3 +38,4 @@ The connection between a mapper and the Master can be restored by following proc
 2)From the dist directory run the master using -addmapper argument.This argument finds the master that already runs and makes a request to the current master's control port to add the new mapper.
 
 __ExpiredRequests__
+In the Master and in the Reducer
