@@ -10,3 +10,16 @@
 
 Project code is located at github.com/staurou/DistributedTopCheckins
 
+*Report*
+
+The system consists of the following programs:
+●	mapper - Handles the map operation
+●	reducer - Handles the reduce operation
+●	master - Responsible for accepting client request, forwarding them to the mappers, receiving the response from the reducer and sending the response to the client
+●	home - provides a UI for sending requests to the system and viewing the results in a map
+
+*Running Application*
+When the application is started, the map of New York will appear on full mobile screen. The desired location coordinates are difined by the south-west latitude/longitude and the north-east latitude/longitude of the current mobile viewport. The user can define the limits of time and date with two drop down buttons on the top of the screen, named "To" and "From". Το
+get the checkin results the user can simply push the button "Get Checkins".
+The results are displayed alphabetically by markers and sorted by checkin counts. When the user touch a marker, a window appears with the name of location, the total number of checkin counts and a button to see the photos on the specific place.
+  
