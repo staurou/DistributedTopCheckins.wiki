@@ -33,11 +33,11 @@ Runs master with default client and control ports, declaring the reducer at defa
 From the dist directory run<br>
 `java -jar Katanemimena.jar mapper <options>`<br>
 Where options are in the following format:<br>
-     [-p PORT] [-r REDUCER_ADDRESS [REDUCER_PORT]] [-s MASTER_ADDRESS]
-     [-dbhost DATASOURCE_HOST]
-     [-dbschema DATASOURCE_SCHEMA]
-     [-dbuser DATASOURCE_USERNAME]
-     [-dbpass DATASOURCE_PASSWORD]
+     [-p PORT] [-r REDUCER_ADDRESS [REDUCER_PORT]] [-s MASTER_ADDRESS]  
+     [-dbhost DATASOURCE_HOST]  
+     [-dbschema DATASOURCE_SCHEMA]  
+     [-dbuser DATASOURCE_USERNAME]  
+     [-dbpass DATASOURCE_PASSWORD]  
 
 * -p PORT defines the port to listen for requests. Defaults to 25701
 * -s MASTER_ADDRESS declares the address of the master. Defaults to localhost:25698
@@ -49,7 +49,7 @@ Where options are in the following format:<br>
 From the dist directory run<br>
 `java -jar Katanemimena.jar reducer <options>`<br>
 Where options are in the following format:<br>
-    [-p PORT] [ -m MAPPER_ADDRESS [MAPPER_ADDRESS] [-s MASTER_ADDRESS [MASTER_CONTROL_PORT]
+    [-p PORT] [ -m MAPPER_ADDRESS [MAPPER_ADDRESS] [-s MASTER_ADDRESS [MASTER_CONTROL_PORT]  
 
 * -p PORT defines the port to listen for mappers.Defaults to 25700 
 * -m MAPPER_ADDRESS declares the address of the mappers. Defaults to an empty list.
