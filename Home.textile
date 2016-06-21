@@ -32,7 +32,7 @@ The Master and the Client communicate using Http Exchange protocol on a specific
 The data exchange format is textual JSON.
 
 *Error handling*
-The Master, for each mapper, notes a variable called failCounter. When the connection to a mapper fails or throws exception for some reason, mapper's failures are incremented by one. When the fails reach the DEFAULT_MAPPER_FAIL_THRESHOLD, the mapper is removed from the master and a request is send to the reducer to no longer consider the specific mapper port.
+The Master, for each mapper, notes a variable called failCounter. When a connection with a mapper fails or throws exception for some reason, mapper's failures are incremented by one. When the fails reach the DEFAULT_MAPPER_FAIL_THRESHOLD, the mapper is removed from the master and a request is send to the reducer to no longer consider the specific mapper port.
 The connection between a mapper and the Master can be restored by following procedure:
 1) From the dist directory run again the mapper.
 2) From the dist directory run the master using -addmapper argument.This argument finds the Master that already runs and makes a request to the current master's control port to add the new mapper.
