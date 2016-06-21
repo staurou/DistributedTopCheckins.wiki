@@ -9,14 +9,14 @@ The system consists of 3 programs:
 From the dist directory run<br>
 `java -jar Katanemimena.jar master <options>`<br>
 Where options are in the following format:<br>
-`   [-p CLIENT_PORT] [-cp CONTROL_PORT] -m MAPPER_ADDRESS MAPPER_PORT  
+    [-p CLIENT_PORT] [-cp CONTROL_PORT] -m MAPPER_ADDRESS MAPPER_PORT  
     [MAPPER_ADDRESS MAPPER_PORT]... [-r REDUCER_ADDRESS [REDUCER_PORT]]  
     [-http HTTP_PORT]  
     [-dbhost DATASOURCE_HOST]  
     [-dbschema DATASOURCE_SCHEMA]  
     [-dbuser DATASOURCE_USERNAME]  
     [-dbpass DATASOURCE_PASSWORD]  
-    [-addmapper|-removemapper]  `
+    [-addmapper|-removemapper]  
 
 * -p CLIENT_PORT defines the port to listen for client requests. Defaults to 25697
 * -cp CONTROL_PORT defines the port to listen for internal control requests. Defaults to 25698
