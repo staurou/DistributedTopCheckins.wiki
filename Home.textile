@@ -24,7 +24,7 @@ The UI is implemented using CSS and HTML languages. It provides the button funct
 *Running Application*
 When the application is started, the map of New York will appear on full mobile screen. The desired location coordinates are difined by the south-west latitude/longitude and the north-east latitude/longitude of the current mobile viewport. The user can define the limits of time and date with two drop down buttons on the top of the screen, named "To" and "From". Το
 get the checkin results the user can simply push the button "Get Checkins".
-The results are displayed alphabetically by markers and sorted by checkin counts. When the user touch a marker, a window appears with the name of location, the total number of checkin counts and a button to see the photos on the specific place.
+The results are displayed alphabetically by markers and sorted by checkin count. When the user touch a marker, a window appears with the name of location, the total number of checkin count and a button to see the photos on the specific place.
 Additionaly when the GPS is enable the user can see the location of his current position, pointed by a marker. The user can also submit a new Checkin using the button "New Checkin" on the bottom of the mobile screen. 
 
 *Communication between programs*
@@ -37,5 +37,7 @@ The connection between a mapper and the Master can be restored by following proc
 1)From the dist directory run again the mapper
 2)From the dist directory run the master using -addmapper argument.This argument finds the master that already runs and makes a request to the current master's control port to add the new mapper.
 
-__ExpiredRequests__
-In the Master and in the Reducer
+__Handling Expired Requests__
+In order to handle requests that have not been executed, the Master and the Reducer have a timer that runs every few seconds and removes requests that:
+1) are older than two minutes, sending timeout message to the client.
+2) are marked as failed. For example, when the Master, during a request, can not communicate with a mapper for some reason, the current request is marked as failed and removed from the list the next time the timer will run (approximately in 2 seconds).   
