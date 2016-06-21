@@ -9,14 +9,14 @@ The system consists of 3 programs:
 From the dist directory run<br>
 `java -jar Katanemimena.jar master <options>`<br>
 Where options are in the following format:<br>
-    [-p CLIENT_PORT] [-cp CONTROL_PORT] -m MAPPER_ADDRESS MAPPER_PORT
-    [MAPPER_ADDRESS MAPPER_PORT]... [-r REDUCER_ADDRESS [REDUCER_PORT]]
-    [-http HTTP_PORT]
-    [-dbhost DATASOURCE_HOST]
-    [-dbschema DATASOURCE_SCHEMA]
-    [-dbuser DATASOURCE_USERNAME]
-    [-dbpass DATASOURCE_PASSWORD]
-    [-addmapper|-removemapper]
+`   [-p CLIENT_PORT] [-cp CONTROL_PORT] -m MAPPER_ADDRESS MAPPER_PORT  
+    [MAPPER_ADDRESS MAPPER_PORT]... [-r REDUCER_ADDRESS [REDUCER_PORT]]  
+    [-http HTTP_PORT]  
+    [-dbhost DATASOURCE_HOST]  
+    [-dbschema DATASOURCE_SCHEMA]  
+    [-dbuser DATASOURCE_USERNAME]  
+    [-dbpass DATASOURCE_PASSWORD]  
+    [-addmapper|-removemapper]  `
 
 * -p CLIENT_PORT defines the port to listen for client requests. Defaults to 25697
 * -cp CONTROL_PORT defines the port to listen for internal control requests. Defaults to 25698
@@ -25,7 +25,7 @@ Where options are in the following format:<br>
 
 NOTE that master does not start any other program. The mappers and the reducer must be started with a separate command. This can be done prior or after starting the master.
 
-_Basic example_<br>
+__Basic example__<br>
 `java -jar Katanemimena.jar master -m localhost 5894  83.212.117.76 5895`<br>
 Runs master with default client and control ports, declaring the reducer at default localhost:25700 and two declared mappers: one at localhost:5894 and one at 83.212.117.76:5895.
 
