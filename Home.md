@@ -19,7 +19,7 @@ The system consists of the following programs:
 ###Constructing the Application
 The Client Application is implemented using HTML, CSS and JS languages. It provides the UI functionalities, the communication with the Master and the appearance of the results on the map. The Client Application is ported for Android using the WebView technology.
     
-###Running Application
+###Running The Application
 When the application is started, the map of New York (or user's current location, if GPS enabled) will appear on full mobile screen. The desired geographical limits are defined by the south-west latitude/longitude and the north-east latitude/longitude of the current mobile viewport. The user can define the limits of time and date with two drop down buttons on the top of the screen, named "To" and "From".  
 Το get the checkin results, the user can simply push the button "Get Checkins".  
 The results are displayed alphabetically by markers and sorted by checkin count. When the user touches a marker, a window appears with the name of location, the total number of checkins and a button to see the photos on the specific place.  
