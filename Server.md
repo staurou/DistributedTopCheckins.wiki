@@ -22,17 +22,21 @@ Where options are in the following format:<br>
 * -cp CONTROL_PORT defines the port to listen for internal control requests. Defaults to 25698
 * -m MAPPER_ADDRESS MAPPER_PORT... is a sequence of host-port pairs declaring the address of the mappers. Defaults to an empty list.
 * -r REDUCER_ADDRESS [REDUCER_PORT] declares the address of the reducer. Defaults to localhost:25700
+* -http defines the port for incoming HTTP connections. Defaults to 8000.
+* -addmapper registers new mappers to the master running at localhost and control port given by the -cp argument.  The mappers are given by the -m argument. The master also notifies the corresponding reducer. This command may be used to re-register a fallen mapper as explained [here](https://github.com/staurou/DistributedTopCheckins/wiki#error-handling). After the operation is completed (or failed), the program exits.
+* -removemapper de-registers existing mappers from the master running at localhost and control port given by the -cp argument.  The mappers are given by the -m argument. The master also notifies the corresponding reducer. This command may be used to de-register a malfunctioning mapper. Does not shutdown any mapper; they will simply be ignored.  After the operation is completed (or failed), the program exits.
+
 
 NOTE that master does not start any other program. The mappers and the reducer must be started with a separate command. This can be done prior or after starting the master.
 
 __Basic example__<br>
 `java -jar Katanemimena.jar master -m localhost 5894  83.212.117.76 5895`<br>
-Runs master with default client and control ports, declaring the reducer at default localhost:25700 and two declared mappers: one at localhost:5894 and one at 83.212.117.76:5895.
+Runs master with default client, http and control ports, declaring the reducer at default localhost:25700 and two declared mappers: one at localhost:5894 and one at 83.212.117.76:5895.
 
 ### Running mapper
 From the dist directory run<br>
-`java -jar Katanemimena.jar mapper <options>`<br>
-Where options are in the following format:<br>
+`java -jar Katanemimena.jar mapper <options>`  
+Where options are in the following format:  
      [-p PORT] [-r REDUCER_ADDRESS [REDUCER_PORT]] [-s MASTER_ADDRESS]  
      [-dbhost DATASOURCE_HOST]  
      [-dbschema DATASOURCE_SCHEMA]  
@@ -98,13 +102,17 @@ Mapper number i handles checkin at (long, lat) if<br>
 The input of the mapper is a set of geographical areas, a time interval and a number k.<br>
 The output must be a mapping of POIs to number of checkins per POI, without counting checkins with the same photo. Only top-k POIs must be included in the output, which is pushed to reducer.
 
-The mapper executes the following procedure:<br>
-1 Request from the data source all checkins from the assigned geographical areas which happened in the specified time interval ordered by POI and photos URL.
-2   Foreach checkin sequentially:
-    1 If current checkin has the same POI and photos URL as the previous one, ignore it as duplicate.
-    2 If current checkin has the same POI as the previous one, increase the checkin count of that POI by one.
-    Else, add the previous POI to the ListOfTopPois only if the previous POI is currently one of top k POIs in terms of checkins count, limiting the size of the ListOfTopPois to k.
-3 Push the ListOfTopPois to reducer.
+**The mapper executes the following procedure:**  
+
+1. Request from the data source all checkins from the assigned geographical areas which happened in the specified time interval ordered by POI and photos URL.  
+
+2.   For each checkin sequentially:  
+ i.  If current checkin has the same POI and photos URL as the previous one, ignore it as duplicate.   
+ ii. *If* current checkin has the same POI as the previous one, increase the checkin count of that POI by one.  
+    *Else*, add the previous POI to the ListOfTopPois only if the previous POI is currently one of top k POIs in terms
+     of checkins count, limiting the size of the ListOfTopPois to k.  
+
+3. Push the ListOfTopPois to reducer.  
 
 
 ### Reducing Operations
@@ -113,6 +121,6 @@ The input of the reducer is a set of responses (POIs and numbers of checkings pe
 The output must be a mapping of the request id and the top-k POIs in the given geographical area.<br>
 
 The reducer starts the process when all mappers finish operating on a specific request and executes the following procedure:<br>
-1 Combines the results of the mappers into a single list.
-2 Sorts that list.
-3 Pushes the top-k elements of the list to master.
+1. Combines the results of the mappers into a single list.  
+2. Sorts that list.  
+3. Pushes the top-k elements of the list to master.  
