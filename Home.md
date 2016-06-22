@@ -28,7 +28,8 @@ Additionally, when the GPS is enable the user can see the location of his curren
 *The user views existing checkins*  
 <img src="http://178.62.211.235/13509614_248762885515855_1112820295_o.png" height="500">
 <img src="http://178.62.211.235/13523804_248762768849200_1598534658_o.png" height="500">
-<img src="http://178.62.211.235/13467355_248762922182518_1180789509_o.png" height="500">  
+<img src="http://178.62.211.235/13467355_248762922182518_1180789509_o.png" height="500">
+<img src="https://scontent-cdg2-1.xx.fbcdn.net/v/t34.0-12/13492788_248822155509928_1326383644_n.png?oh=78819d7329753b89cbe3d90d913fea5e&oe=576DA19B" height="500">  
 
 *The user submits a new checkin*  
 <img src="https://scontent-cdg2-1.xx.fbcdn.net/v/t34.0-12/13487689_248804018845075_583581323_n.png?oh=8602a3dff2adc1c93ac3ad4cbe3e23c7&oe=576C8277" height="500">
