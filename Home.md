@@ -25,7 +25,16 @@ When the application is started, the map of New York (or user's current location
 The results are displayed alphabetically by markers and sorted by checkin count. When the user touches a marker, a window appears with the name of location, the total number of checkins and a button to see the photos on the specific place.  
 Additionally, when the GPS is enable the user can see the location of his current position, pointed by a marker. The user can also submit a new Checkin using the button "New Checkin" on the bottom of the mobile screen. When this happens the user can take a photo and upload it to the server. The user is asked to select a POI of the ones that are nearby.
 
-<img src="http://178.62.211.235/13467355_248762922182518_1180789509_o.png" style="max-height:18em;">
+*The user views existing checkins*  
+<img src="http://178.62.211.235/13509614_248762885515855_1112820295_o.png" height="500">
+<img src="http://178.62.211.235/13523804_248762768849200_1598534658_o.png" height="500">
+<img src="http://178.62.211.235/13467355_248762922182518_1180789509_o.png" height="500">  
+
+*The user submits a new checkin*  
+<img src="https://scontent-cdg2-1.xx.fbcdn.net/v/t34.0-12/13487689_248804018845075_583581323_n.png?oh=8602a3dff2adc1c93ac3ad4cbe3e23c7&oe=576C8277" height="500">
+<img src="http://178.62.211.235/annasnitkinacheckin.png" height="500">
+
+<br><br>
 
 ### Communication between programs
 The Master and the Client communicate using Http Exchange protocol on a configurable Http port. All other programms communicate using TCP/IP sockets at configurable ports.
