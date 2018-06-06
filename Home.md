@@ -49,5 +49,5 @@ The connection between a mapper and the Master can be restored by following proc
 
 _Handling Expired Requests_  
 In order to handle requests that have not been executed, the Master and the Reducer have a timer that runs every few seconds and removes requests that:  
-1 are older than two minutes, sending timeout message to the client.  
-2 are marked as failed. For example, when the Master, during a request, can not communicate with a mapper for some reason, the current request is marked as failed and removed from the list the next time the timer will run (approximately in 2 seconds).   
+1. are older than two minutes, sending timeout message to the client.  
+2. are marked as failed. For example, when the Master, during a request, can not communicate with a mapper for some reason, the current request is marked as failed and removed from the list the next time the timer will run (approximately in 2 seconds).   
